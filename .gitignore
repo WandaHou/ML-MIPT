@@ -16,4 +16,16 @@ __pycache__/
 
 # OS files
 .DS_Store
-Thumbs.db 
+Thumbs.db
+
+# Large datasets (hosted separately — see root README) and run outputs
+2d/two_probes/training/data/theta*/
+2d/two_probes/training/data/theta*_search/
+2d/two_probes/training/search_results/
+2d/two_probes/training/results_grid/
+2d/two_probes/training/results_pretrained/
+2d/two_probes/training/save/record/
+# Per-run checkpoints (the published save/models/*.pt are committed and tracked)
+2d/two_probes/training/search_results/*.pt
+# Build artifacts
+*.zip 
