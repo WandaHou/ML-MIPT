@@ -33,7 +33,8 @@ ML-MIPT/
 
 ### Data
 
-- Project datasets: https://drive.google.com/drive/folders/1mW342CtuutjiGhPIPRSAz8-r8XKolCJk?usp=sharing
+- Main project datasets https://drive.google.com/drive/folders/1mW342CtuutjiGhPIPRSAz8-r8XKolCJk?usp=sharing
+- Limited dataset used for generating figures https://drive.google.com/drive/folders/1N6jL47BtzoUtvmbXUKivO-bOZ-It4nSW?usp=sharing
 - Request access via email with your Gmail address.
 - Data can be provided upon request.
 
