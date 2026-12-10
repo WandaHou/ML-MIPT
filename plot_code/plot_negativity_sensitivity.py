@@ -1,3 +1,4 @@
+#1d2d figure
 import torch
 import numpy as np
 import matplotlib as mpl
@@ -26,7 +27,7 @@ insetmarkeredgewidth=1
 capsize=0
 linewidth=1.3
 
-thetas = torch.linspace(0, 0.5, 11)*np.pi
+thetas = np.arange(11)*0.05*np.pi
 # ---------- Shared configs ----------
 # Site-flip configurations for Negativity panel
 site_flip_idx_list = [[], [22,23,24,25,26,27], [28,29,30,31,32,33]]
@@ -88,6 +89,8 @@ theta_A, train_A = load_counts(ignore_sites_A, m_A)
 theta_B, train_B = load_counts(ignore_sites_B, m_B)
 
 # Panel 1: Negativity vs θ (all site-flip configs overlaid)
+A_to_save = [thetas/np.pi]
+A_header = 'theta/pi, Nqc no flip, error, Nqc flip row 5, error, Nqc flip row 6, error'
 for idx, site_flip_idx in enumerate(site_flip_idx_list):
     Neg_means, Neg_stds = [], []
     for theta in range(0, 11):
@@ -100,14 +103,25 @@ for idx, site_flip_idx in enumerate(site_flip_idx_list):
         Neg_means.append(mean)
         Neg_stds.append(std)
     axs[0].errorbar(thetas/np.pi, Neg_means, yerr=Neg_stds, marker=markerN, capsize=capsize, linewidth=linewidth, label=labels[idx], color=colors[idx])
+    A_to_save.append(np.array(Neg_means))
+    A_to_save.append(np.array(Neg_stds))
+np.savetxt("Fig11_A.csv", np.column_stack(A_to_save), delimiter=",", header=A_header, comments="")
+
+
 axs[0].set_xlabel(r"Measurement basis $\theta/\pi$",fontsize=14)
 axs[0].set_ylabel(r'Negativity bound $\overline{N^{\mathsf{Q}\mathsf{C}}_{\mathsf{m}}}$',fontsize=14)
 #ax.grid(True, alpha=0.3)
 axs[0].legend(loc='upper right', ncol=1, frameon=False)
 
 # Panel 2: Train counts — Full system
+B_to_save = [thetas/np.pi]
+B_header = 'theta/pi'
 for m_val in m_A:
     axs[1].plot(thetas/np.pi, train_A[m_val], marker=markerC, markerfacecolor='None', linewidth=linewidth, label=m_val, color=cmap(1-m_val/12.1))
+    B_header += ', repeats'+str(m_val)
+    B_to_save.append(train_A[m_val])
+np.savetxt("Fig11_B.csv", np.column_stack(B_to_save), delimiter=",", header=B_header, comments="")
+
 axs[1].set_xlabel(r"Measurement basis $\theta/\pi$",fontsize=14)
 axs[1].set_ylabel(r"$\# \, \mathsf{m}$ repeated $k$ times in training",fontsize=14)
 axs[1].set_title(r"$\mathsf{m} =$ full set of outcomes")
@@ -117,9 +131,14 @@ axs[1].set_xticks([0,0.1,0.2,0.3,0.4,0.5])
 #axs[1].legend(loc="upper left", bbox_to_anchor=(1,1), ncol=1, frameon=True,title=r'$k$')
 
 # Panel 3: Train counts — Ignore farthest row
-
+C_to_save = [thetas/np.pi]
+C_header = 'theta/pi'
 for m_val in m_B:
     axs[2].plot(theta_B, train_B[m_val], marker=markerC, markerfacecolor='None', linewidth=linewidth, label=m_val, color=cmap(1-m_val/12.001))
+    C_header += ', repeats'+str(m_val)
+    C_to_save.append(train_B[m_val])
+np.savetxt("Fig11_C.csv", np.column_stack(C_to_save), delimiter=",", header=C_header, comments="")
+
 axs[2].set_xlabel(r"Measurement basis $\theta/\pi$",fontsize=14)
 axs[2].set_ylabel(r"$\# \, \mathsf{m}'$ repeated $k$ times in training",fontsize=14)
 axs[2].set_title(r"$\mathsf{m}' =$ outcomes excluding row 6")
